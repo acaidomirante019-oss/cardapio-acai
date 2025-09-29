@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Açaí do Mirante - Cardápio Delivery</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">Açaí do Mirante </h1>
+            <div class="cart-icon">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="products-section">
+            <h2>Nosso Cardápio</h2>
+            
+            <div id="category-filters" class="category-filters">
+            </div>
+            
+            <div id="product-list" class="product-grid">
+            </div>
+        </section>
+    </main>
+
+    <div id="mobile-cart-bar" class="mobile-cart-bar hidden">
+        <div class="cart-info">
+            <span id="mobile-cart-count" class="cart-count-bubble">0</span>
+            <p>Total: <span id="mobile-cart-total">R$ 0,00</span></p>
+        </div>
+        <button id="view-order-btn" class="btn primary-btn">Ver Pedido</button>
+    </div>
+
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <img id="modal-product-image" src="" alt="Imagem do Produto" class="modal-product-image">
+            <h3 id="modal-product-name"></h3>
+            <p id="modal-product-description"></p>
+            <div class="add-ons-section">
+                <h4>Escolha seus adicionais:</h4>
+                <div id="add-ons-list"></div>
+            </div>
+            <div class="quantity-selector">
+                <button class="quantity-btn" data-action="decrement">-</button>
+                <span id="modal-quantity">1</span>
+                <button class="quantity-btn" data-action="increment">+</button>
+            </div>
+            <div class="modal-footer">
+                <p class="modal-item-total">Total do Item: <span id="modal-item-current-total">R$ 0,00</span></p>
+                <button id="add-to-cart-btn" class="btn primary-btn">Adicionar ao Pedido</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="customer-info-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h3>Antes de continuar...</h3>
+            <p>Para não perdermos seu pedido, por favor, informe seus dados.</p>
+            <div class="customer-info">
+                <input type="text" id="popup-customer-name" placeholder="Seu nome completo" required>
+                <input type="tel" id="popup-customer-phone" placeholder="Seu Telefone (DDD + Número)" required>
+            </div>
+            <button id="save-customer-info-btn" class="btn primary-btn">Salvar e Adicionar</button>
+        </div>
+    </div>
+
+    <div id="order-summary-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h3>Resumo do Pedido</h3>
+            <div id="order-items-summary">
+                <p id="empty-cart-message-summary">Seu carrinho está vazio.</p>
+            </div>
+            
+            <div class="checkout-options">
+                <h4>Entrega e Pagamento</h4>
+                <select id="neighborhood-select" class="form-select">
+                    <option value="">Selecione o bairro para entrega</option>
+                </select>
+
+                <div id="payment-method" class="payment-method">
+                    <label><input type="radio" name="payment" value="Dinheiro" checked> Dinheiro</label>
+                    <label><input type="radio" name="payment" value="PIX"> PIX</label>
+                    <label><input type="radio" name="payment" value="Cartão"> Cartão</label>
+                </div>
+            </div>
+
+            <div class="order-totals">
+                <p>Subtotal: <span id="summary-subtotal">R$ 0,00</span></p>
+                <p>Taxa de Entrega: <span id="summary-delivery-fee">R$ 0,00</span></p>
+                <p class="total-line">Total: <span id="summary-total-order-value">R$ 0,00</span></p>
+            </div>
+            
+            <button id="finish-order-btn" class="btn primary-btn" disabled>Finalizar Pedido via WhatsApp</button>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
